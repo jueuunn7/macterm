@@ -387,6 +387,13 @@ final class Preferences {
         didSet { Keys.showTabSwitcherOverlay.write(showTabSwitcherOverlay, to: defaults) }
     }
 
+    /// Cmd+digit counts the tab rows that the key window's sidebar shows
+    /// (`SidebarPresentationState.orderedItems`), across projects, in place
+    /// of the tabs of the active project. Off by default.
+    var cmdDigitSelectsSidebarTab: Bool {
+        didSet { Keys.cmdDigitSelectsSidebarTab.write(cmdDigitSelectsSidebarTab, to: defaults) }
+    }
+
     /// Finite candidate counts offered in Settings and accepted from storage.
     nonisolated static let recentTabCandidateRange = 2 ... 12
     /// The stored value meaning "every tab". Also the default, so an upgrade
@@ -1024,6 +1031,7 @@ final class Preferences {
         tabIconSymbol = Keys.tabIconSymbol.read(defaults)
         sidebarIconSize = Keys.sidebarIconSize.read(defaults)
         showTabSwitcherOverlay = Keys.showTabSwitcherOverlay.read(defaults)
+        cmdDigitSelectsSidebarTab = Keys.cmdDigitSelectsSidebarTab.read(defaults)
         recentTabCandidates = Keys.recentTabCandidates.read(defaults)
         autoAssignProjectColors = Keys.autoAssignProjectColors.read(defaults)
         projectMemory = Keys.projectMemory.read(defaults)
@@ -1212,6 +1220,7 @@ final class Preferences {
         static let tabIconSymbol = PreferenceStorageKey("macterm.sidebar.tabIcon", default: "terminal")
         static let sidebarIconSize = PreferenceStorageKey("macterm.sidebar.iconSize", default: SidebarIconSize.medium)
         static let showTabSwitcherOverlay = PreferenceStorageKey("macterm.tabSwitcher.overlay", default: true)
+        static let cmdDigitSelectsSidebarTab = PreferenceStorageKey("macterm.tabs.cmdDigitSelectsSidebarTab", default: false)
         static let recentTabCandidates = PreferenceStorageKey(
             "macterm.tabs.recentTabCandidates", default: unlimitedRecentTabCandidates, normalize: clampRecentTabCandidates
         )

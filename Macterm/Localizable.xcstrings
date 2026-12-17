@@ -2649,6 +2649,22 @@
         }
       }
     },
+    "Cmd+number selects tabs across projects" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cmd+숫자로 모든 프로젝트의 탭 선택"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cmd+数字选择所有项目的标签页"
+          }
+        }
+      }
+    },
     "Color" : {
       "localizations" : {
         "ko" : {

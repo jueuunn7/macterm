@@ -1262,6 +1262,7 @@ private struct AppearanceSettings: View {
     @State private var showNewProjectButton: Bool = Preferences.shared.showNewProjectButton
     @State private var showProjectNewTabButton: Bool = Preferences.shared.showProjectNewTabButton
     @State private var showTabSwitcherOverlay: Bool = Preferences.shared.showTabSwitcherOverlay
+    @State private var cmdDigitSelectsSidebarTab: Bool = Preferences.shared.cmdDigitSelectsSidebarTab
     @State private var recentTabCandidates: Int = Preferences.shared.recentTabCandidates
     @State
     private var backgroundOpacity: Double = Preferences.shared.windowOpacity
@@ -1411,6 +1412,11 @@ private struct AppearanceSettings: View {
                 Toggle("Show tab previews", isOn: $showTabSwitcherOverlay)
                     .onChange(of: showTabSwitcherOverlay) { _, v in
                         Preferences.shared.showTabSwitcherOverlay = v
+                    }
+
+                Toggle("Cmd+number selects tabs across projects", isOn: $cmdDigitSelectsSidebarTab)
+                    .onChange(of: cmdDigitSelectsSidebarTab) { _, v in
+                        Preferences.shared.cmdDigitSelectsSidebarTab = v
                     }
 
                 Picker("Recent tabs limit", selection: $recentTabCandidates) {

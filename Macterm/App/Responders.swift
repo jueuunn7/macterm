@@ -347,6 +347,25 @@ final class MainAppResponder: KeyResponder {
         // ghostty's reset-font-size chord, not ours.
         if flags == .command {
             let key = (event.charactersIgnoringModifiers ?? "").lowercased()
+            // With `cmdDigitSelectsSidebarTab`, the number counts the tab rows
+            // that the key window's sidebar shows, across projects, and a
+            // digit selects its row as a click on the row does.
+            if key.count == 1, let digit = Int(key), (0 ... 9).contains(digit),
+               Preferences.shared.cmdDigitSelectsSidebarTab, let window = appState.keyWindow
+            {
+                guard !event.isARepeat else { return .handled }
+                let rows: [(projectID: UUID, tabID: UUID)] = window.sidebar.orderedItems.compactMap {
+                    if case let .tab(projectID, tabID) = $0 { (projectID, tabID) } else { nil }
+                }
+                if let number = tabIndexChord.press(digit: digit, tabCount: rows.count) {
+                    let row = rows[number - 1]
+                    if let project = appState.model.project(row.projectID) {
+                        appState.showTab(row.tabID, of: project, in: window)
+                    }
+                    return .handled
+                }
+                return digit == 0 ? .passThrough : .handled
+            }
             if key.count == 1, let digit = Int(key), (0 ... 9).contains(digit),
                let projectID = appState.activeProjectID
             {
