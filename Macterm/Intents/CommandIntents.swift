@@ -33,6 +33,15 @@ enum MactermKeybind: String, AppEnum {
     case previousProject = "previous_project"
     case nextGlobalTab = "next_global_tab"
     case previousGlobalTab = "previous_global_tab"
+    case selectTab1 = "select_tab_1"
+    case selectTab2 = "select_tab_2"
+    case selectTab3 = "select_tab_3"
+    case selectTab4 = "select_tab_4"
+    case selectTab5 = "select_tab_5"
+    case selectTab6 = "select_tab_6"
+    case selectTab7 = "select_tab_7"
+    case selectTab8 = "select_tab_8"
+    case selectTab9 = "select_tab_9"
     case nextTabInProject = "next_tab_in_project"
     case previousTabInProject = "previous_tab_in_project"
     case focusPaneLeft = "focus_pane_left"
@@ -112,6 +121,15 @@ enum MactermKeybind: String, AppEnum {
         .previousProject: "Previous Project",
         .nextGlobalTab: "Next Tab",
         .previousGlobalTab: "Previous Tab",
+        .selectTab1: "Select Tab 1",
+        .selectTab2: "Select Tab 2",
+        .selectTab3: "Select Tab 3",
+        .selectTab4: "Select Tab 4",
+        .selectTab5: "Select Tab 5",
+        .selectTab6: "Select Tab 6",
+        .selectTab7: "Select Tab 7",
+        .selectTab8: "Select Tab 8",
+        .selectTab9: "Select Tab 9",
         .nextTabInProject: "Next Tab in Project",
         .previousTabInProject: "Previous Tab in Project",
         .focusPaneLeft: "Focus Left",

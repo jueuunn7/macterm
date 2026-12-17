@@ -21,6 +21,15 @@ enum AppCommand: String, CaseIterable, Identifiable {
     case renameTab
     case nextTab
     case previousTab
+    case selectTab1
+    case selectTab2
+    case selectTab3
+    case selectTab4
+    case selectTab5
+    case selectTab6
+    case selectTab7
+    case selectTab8
+    case selectTab9
     case nextTabInProject
     case previousTabInProject
     case recentTab
@@ -142,6 +151,15 @@ enum AppCommand: String, CaseIterable, Identifiable {
         case .renameTab: "Rename Tab"
         case .nextTab: "Next Tab"
         case .previousTab: "Previous Tab"
+        case .selectTab1: "Select Tab 1"
+        case .selectTab2: "Select Tab 2"
+        case .selectTab3: "Select Tab 3"
+        case .selectTab4: "Select Tab 4"
+        case .selectTab5: "Select Tab 5"
+        case .selectTab6: "Select Tab 6"
+        case .selectTab7: "Select Tab 7"
+        case .selectTab8: "Select Tab 8"
+        case .selectTab9: "Select Tab 9"
         case .nextTabInProject: "Next Tab in Project"
         case .previousTabInProject: "Previous Tab in Project"
         case .recentTab: "Recent Tab"
@@ -221,6 +239,15 @@ enum AppCommand: String, CaseIterable, Identifiable {
              .renameTab,
              .nextTab,
              .previousTab,
+             .selectTab1,
+             .selectTab2,
+             .selectTab3,
+             .selectTab4,
+             .selectTab5,
+             .selectTab6,
+             .selectTab7,
+             .selectTab8,
+             .selectTab9,
              .nextTabInProject,
              .previousTabInProject,
              .recentTab,
@@ -295,6 +322,15 @@ enum AppCommand: String, CaseIterable, Identifiable {
         case .closeTab: .closeTab
         case .nextTab: .nextGlobalTab
         case .previousTab: .previousGlobalTab
+        case .selectTab1: .selectTab1
+        case .selectTab2: .selectTab2
+        case .selectTab3: .selectTab3
+        case .selectTab4: .selectTab4
+        case .selectTab5: .selectTab5
+        case .selectTab6: .selectTab6
+        case .selectTab7: .selectTab7
+        case .selectTab8: .selectTab8
+        case .selectTab9: .selectTab9
         case .nextTabInProject: .nextTabInProject
         case .previousTabInProject: .previousTabInProject
         case .recentTab: .recentTab

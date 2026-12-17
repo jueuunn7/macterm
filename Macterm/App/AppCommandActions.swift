@@ -152,6 +152,25 @@ extension AppCommand {
             return { ctx.appState.selectGlobalTab(.next, projects: ctx.projectStore.projects) }
         case .previousTab:
             return { ctx.appState.selectGlobalTab(.previous, projects: ctx.projectStore.projects) }
+        // The Nth tab row that the key window's sidebar shows, across
+        // projects, selected as a click on the row does.
+        case .selectTab1,
+             .selectTab2,
+             .selectTab3,
+             .selectTab4,
+             .selectTab5,
+             .selectTab6,
+             .selectTab7,
+             .selectTab8,
+             .selectTab9:
+            guard let window = ctx.appState.keyWindow else { return nil }
+            let rows: [(projectID: UUID, tabID: UUID)] = window.sidebar.orderedItems.compactMap {
+                if case let .tab(projectID, tabID) = $0 { (projectID, tabID) } else { nil }
+            }
+            guard let number = Int(rawValue.dropFirst("selectTab".count)), rows.indices.contains(number - 1),
+                  let project = ctx.appState.model.project(rows[number - 1].projectID)
+            else { return nil }
+            return { ctx.appState.showTab(rows[number - 1].tabID, of: project, in: window) }
         // The project-scoped pair (what ctrl+]/ctrl+[ bind to by default):
         // cycling wraps within the active project's own tabs, so a keystroke
         // can never carry focus into another project the way the
